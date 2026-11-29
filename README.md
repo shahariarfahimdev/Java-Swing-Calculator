@@ -2,6 +2,8 @@
 
 A desktop calculator built with Java Swing. It supports addition, subtraction, multiplication, division, decimals, percentages, sign toggle, and backspace.
 
+[Open the web calculator](https://shahariarfahimdev.github.io/Java-Swing-Calculator/)
+
 ## Run in Eclipse
 
 Open `src/Calculator.java`, right-click the file, and select **Run As → Java Application**. If your project uses Java 8, set the Eclipse compiler compliance level to `1.8`.
