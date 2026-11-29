@@ -1,6 +1,6 @@
 # Java Swing Calculator
 
-A desktop calculator built with Java Swing. It supports addition, subtraction, multiplication, division, decimals, percentages, sign toggle, and backspace.
+A Java Swing desktop calculator with a companion browser version. It supports addition, subtraction, multiplication, division, decimals, percentages, sign toggle, and backspace.
 
 [Open the web calculator](https://shahariarfahimdev.github.io/Java-Swing-Calculator/index.html)
 
@@ -22,7 +22,6 @@ java -cp out Calculator
 
 - `7 + 3 =` displays `10`.
 - `9 / 2 =` displays `4.5`.
-
 - `50 %` displays `0.5`.
 - `8 / 0 =` displays `Error`. Press `C` to reset.
 
