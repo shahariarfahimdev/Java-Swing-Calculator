@@ -1,48 +1,26 @@
-\# Java Swing Calculator
-
-
+# Java Swing Calculator
 
 A desktop calculator built with Java Swing. It supports addition, subtraction, multiplication, division, decimals, percentages, sign toggle, and backspace.
 
+## Run in Eclipse
 
+Open `src/Calculator.java`, right-click the file, and select **Run As → Java Application**. If your project uses Java 8, set the Eclipse compiler compliance level to `1.8`.
 
-\## Run in Eclipse
-
-
-
-Open `src/Calculator.java`, right-click the file, and select \*\*Run As → Java Application\*\*. If your project uses Java 8, set the Eclipse compiler compliance level to `1.8`.
-
-
-
-\## Run from the terminal
-
-
+## Run from the terminal
 
 With JDK 8 or later installed, run these commands from the project folder:
 
-
-
 ```cmd
-
 mkdir out
-
-javac -encoding UTF-8 -d out src\\Calculator.java
-
+javac -encoding UTF-8 -d out src\Calculator.java
 java -cp out Calculator
-
 ```
 
+## Try it
 
+- `7 + 3 =` displays `10`.
+- `9 / 2 =` displays `4.5`.
 
-\## Try it
-
-
-
-\- `7 + 3 =` displays `10`.
-
-\- `9 / 2 =` displays `4.5`.
-
-\- `50 %` displays `0.5`.
-
-\- `8 / 0 =` displays `Error`. Press `C` to reset.
+- `50 %` displays `0.5`.
+- `8 / 0 =` displays `Error`. Press `C` to reset.
 
