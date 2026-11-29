@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator · Shahariar Fahim</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 20px; background: #0b1522; color: #f2f8ff; font-family: system-ui, sans-serif; }
+main { width: min(100%, 390px); background: #172638; padding: 22px; border: 1px solid #344860; border-radius: 24px; box-shadow: 0 22px 65px #0006; }
+h1 { font-size: 1.35rem; margin: 0 0 16px; }
+output { display: block; padding: 20px 14px; margin-bottom: 16px; text-align: right; background: #0b1522; border-radius: 12px; font: 700 clamp(1.5rem, 7vw, 2.4rem) ui-monospace, monospace; overflow-wrap: anywhere; }
+.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+button { min-height: 56px; border: 0; border-radius: 10px; background: #263a51; color: inherit; font: 650 1.2rem system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+button:hover { filter: brightness(1.2); }
+button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.operator { background: #385471; }
+.equals { background: #8defca; color: #10251e; }
+</style>
+</head>
+<body>
+<main>
+<h1>Calculator</h1>
+<output id="display" aria-label="Calculator display" aria-live="polite">0</output>
+<div class="keys" id="keys">
+<button type="button" class="operator" data-key="Escape" aria-label="Clear">C</button>
+<button type="button" class="operator" data-key="Backspace" aria-label="Backspace">⌫</button>
+<button type="button" class="operator" data-key="%" aria-label="Percent">%</button>
+<button type="button" class="operator" data-key="/" aria-label="Divide">÷</button>
+<button type="button">7</button><button type="button">8</button><button type="button">9</button>
+<button type="button" class="operator" data-key="*" aria-label="Multiply">×</button>
+<button type="button">4</button><button type="button">5</button><button type="button">6</button>
+<button type="button" class="operator" data-key="-" aria-label="Subtract">−</button>
+<button type="button">1</button><button type="button">2</button><button type="button">3</button>
+<button type="button" class="operator" data-key="+" aria-label="Add">+</button>
+<button type="button" class="operator" aria-label="Toggle sign">±</button>
+<button type="button">0</button><button type="button">.</button>
+<button type="button" class="equals" aria-label="Equals">=</button>
+</div>
+</main>
+<script>
+const display = document.querySelector('#display');
+const arithmetic = {
+  '+': (left, right) => left + right,
+  '-': (left, right) => left - right,
+  '*': (left, right) => left * right,
+  '/': (left, right) => left / right
+};
+let entry = '0';
+let saved = 0;
+let operator = '';
+let newEntry = true;
+
+function format(value) {
+  return Number.isFinite(value) ? String(Number(value.toPrecision(14))) : 'Error';
+}
+
+function calculate(key) {
+  if (key === 'Escape') {
+    entry = '0';
+    saved = 0;
+    operator = '';
+    newEntry = true;
+    return;
+  }
+  if (/^[0-9.]$/.test(key)) {
+    if (newEntry || entry === 'Error') {
+      entry = key === '.' ? '0.' : key;
+      newEntry = false;
+    } else if (key === '.' && !entry.includes('.') && !entry.includes('e')) {
+      entry += '.';
+    } else if (key !== '.' && !entry.includes('e') && entry.length < 16) {
+      entry = entry === '0' ? key : entry + key;
+    }
+    return;
+  }
+  if (entry === 'Error') return;
+  if (key === 'Backspace' && !newEntry) {
+    entry = entry.includes('e') ? '0' : entry.slice(0, -1);
+    if (entry === '' || entry === '-') entry = '0';
+  } else if (key === '±' || key === '%') {
+    entry = format(key === '±' ? -Number(entry) : Number(entry) / 100);
+    newEntry = false;
+  } else if (Object.hasOwn(arithmetic, key) || key === '=') {
+    if (operator && (!newEntry || key === '=')) {
+      entry = format(arithmetic[operator](saved, Number(entry)));
+    }
+    saved = Number(entry);
+    operator = key === '=' || entry === 'Error' ? '' : key;
+    newEntry = true;
+  }
+}
+
+function enterKey(key) {
+  calculate(key);
+  display.textContent = entry;
+}
+
+document.querySelector('#keys').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) enterKey(button.dataset.key || button.textContent);
+});
+
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.key === 'Enter' && event.target.closest('button')) return;
+  const key = event.key === 'Enter' ? '=' : event.key;
+  if (/^[0-9.+*/=\-]$/.test(key) || ['Escape', 'Backspace', '%'].includes(key)) {
+    event.preventDefault();
+    enterKey(key);
+  }
+});
+</script>
+</body>
+</html>
